@@ -2,7 +2,7 @@ import { Dialog, Transition } from "@headlessui/react";
 import React, { Fragment, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { changePassword, resetAuthState } from "../redux/authSlice";
-import toast, { Toaster } from "react-hot-toast";
+import { toast } from "react-toastify";
 
 const ChangePasswordModal = () => {
   const dispatch = useDispatch();
@@ -41,13 +41,12 @@ const ChangePasswordModal = () => {
       toast.success("Password changed successfully!");
       closeModal();
     } else if (error) {
-      toast.error(error.message || error.error || "Something went wrong.");
+      toast.error(typeof error === "string" ? error : error.message || error.error || "Something went wrong.");
     }
   }, [success, error]);
 
   return (
     <>
-      <Toaster position="top-center" reverseOrder={false} />
       <button
         onClick={() => setIsOpen(true)}
         className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"

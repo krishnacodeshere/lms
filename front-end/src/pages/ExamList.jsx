@@ -17,10 +17,8 @@ const ExamList = () => {
   const examsPerPage = 6;
 
   useEffect(() => {
-    if (status === "idle") {
-      dispatch(fetchExams());
-    }
-  }, [dispatch, status]);
+    dispatch(fetchExams());
+  }, [dispatch]);
 
   const handleSearchChange = (e) => {
     setSearchTerm(e.target.value);
@@ -38,13 +36,14 @@ const ExamList = () => {
           navigate(`/exam/start/${examId}`);
         })
         .catch((err) => {
-          toast.error(err.message || "Failed to enroll.");
+          const errMsg = typeof err === "string" ? err : err?.message || "Failed to enroll.";
+          toast.error(errMsg);
         });
     }
   };
 
   // Filter exams
-  const filteredExams = exams.filter((exam) => {
+  const filteredExams = (Array.isArray(exams) ? exams : []).filter((exam) => {
     const matchType = selectedType === "All" || exam.type === selectedType;
     const matchSearch = exam.title.toLowerCase().includes(searchTerm.toLowerCase());
     return matchType && matchSearch;

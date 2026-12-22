@@ -126,7 +126,8 @@ const CourseForm = () => {
                 navigate("/profile");
             })
             .catch((err) => {
-                toast.error(`❌ Error: ${err.message || "Failed to create course"}`);
+                const errMsg = typeof err === "string" ? err : err?.message || "Failed to create course";
+                toast.error(`❌ Error: ${errMsg}`);
             });
     };
 

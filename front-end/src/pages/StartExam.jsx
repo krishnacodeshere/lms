@@ -4,8 +4,8 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   fetchExamQuestions,
   submitResult,
-  generateCertificate,
 } from "../redux/examSlice";
+import CertificateModal from "../components/CertificateModal.jsx";
 
 const StartExam = () => {
   const { examId } = useParams();
@@ -15,10 +15,11 @@ const StartExam = () => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState({});
   const [showResult, setShowResult] = useState(false);
+  const [showCertificate, setShowCertificate] = useState(false);
   const [timeUp, setTimeUp] = useState(false);
   const [timeLeft, setTimeLeft] = useState(exam?.timeLimit * 60 || 0);
   const navigate = useNavigate();
-  const { certificateUrl, status } = useSelector((state) => state.exam);
+  const { user } = useSelector((state) => state.auth);
 
   useEffect(() => {
     if (!exam || !exam.questions) {
@@ -74,8 +75,6 @@ const StartExam = () => {
   const handleBack = () => {
     if (currentQuestionIndex > 0) setCurrentQuestionIndex((prev) => prev - 1);
   };
-
-  const handleGenerateCertificate = () => dispatch(generateCertificate(examId));
 
   const formatTime = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
 
@@ -148,32 +147,91 @@ const StartExam = () => {
           </button>
         </div>
 
-        {showResult && (
-          <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
-            <div className="bg-white rounded-lg p-6 max-w-md w-full shadow-xl">
-              <h2 className="text-xl font-bold text-gray-800">Exam Results</h2>
-              <p className="mt-4 text-green-600">Correct: {Object.keys(selectedAnswers).filter((key) => selectedAnswers[key] === exam.questions.find(q => q._id === key)?.correctAnswer).length}</p>
-              <p className="text-red-600">Incorrect: {Object.keys(selectedAnswers).filter((key) => selectedAnswers[key] !== exam.questions.find(q => q._id === key)?.correctAnswer).length}</p>
-              <p className="mt-4 font-bold text-gray-700">Marks Obtained: <span className="text-blue-600">{Object.keys(selectedAnswers).filter((key) => selectedAnswers[key] === exam.questions.find(q => q._id === key)?.correctAnswer).length * (exam.totalMarks / exam.questions.length)} / {exam.totalMarks}</span></p>
+        {showResult && (() => {
+          const correctCount = Object.keys(selectedAnswers).filter(
+            (key) => selectedAnswers[key] === exam.questions.find((q) => q._id === key)?.correctAnswer
+          ).length;
+          const incorrectCount = Object.keys(selectedAnswers).length - correctCount;
+          const marksPerQuestion = exam.totalMarks / exam.questions.length;
+          const obtainedMarks = correctCount * marksPerQuestion;
+          const percentage = exam.totalMarks > 0 ? Math.round((obtainedMarks / exam.totalMarks) * 100) : 0;
+          const passed = percentage >= 80;
 
-              {exam.type === "Certification Exam" && (
-                certificateUrl ? (
-                  <a href={certificateUrl} download className="mt-4 block text-center px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
-                    Download Certificate
-                  </a>
-                ) : (
-                  <button onClick={handleGenerateCertificate} disabled={status === "loading"} className="mt-4 w-full px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
-                    {status === "loading" ? "Generating..." : "Generate Certificate"}
+          const handleRetry = () => {
+            setSelectedAnswers({});
+            setCurrentQuestionIndex(0);
+            setShowResult(false);
+            setTimeUp(false);
+            setTimeLeft(exam?.timeLimit * 60 || 0);
+          };
+
+          return (
+            <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
+              <div className="bg-white rounded-lg p-6 max-w-md w-full shadow-xl">
+                <h2 className="text-xl font-bold text-gray-800">Exam Results</h2>
+
+                <div
+                  className={`mt-4 rounded-lg p-3 text-center font-semibold border ${
+                    passed
+                      ? "bg-green-50 text-green-700 border-green-200"
+                      : "bg-red-50 text-red-700 border-red-200"
+                  }`}
+                >
+                  <p className="text-2xl font-bold">{percentage}%</p>
+                  <p className="text-sm mt-1">
+                    {passed ? "Pass — Congratulations!" : "Failed, try again (80% required to pass)"}
+                  </p>
+                </div>
+
+                <p className="mt-4 text-green-600">Correct: {correctCount}</p>
+                <p className="text-red-600">Incorrect: {incorrectCount}</p>
+                <p className="mt-2 font-bold text-gray-700">
+                  Marks Obtained:{" "}
+                  <span className="text-blue-600">
+                    {obtainedMarks} / {exam.totalMarks}
+                  </span>
+                </p>
+
+                {exam.type === "Certification Exam" && passed && (
+                  <button
+                    onClick={() => setShowCertificate(true)}
+                    className="mt-4 w-full px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition font-semibold"
+                  >
+                    View &amp; Download Certificate
                   </button>
-                )
-              )}
+                )}
 
-              <button onClick={() => navigate("/exams")} className="mt-4 w-full px-6 py-2 bg-gray-700 text-white rounded-lg hover:bg-gray-800 transition">
-                Close
-              </button>
+                {showCertificate && (
+                  <CertificateModal
+                    studentName={user?.name || user?.fullName || user?.username || user?.email}
+                    examTitle={exam.title}
+                    examCode={exam.code}
+                    percentage={percentage}
+                    obtainedMarks={obtainedMarks}
+                    totalMarks={exam.totalMarks}
+                    onClose={() => setShowCertificate(false)}
+                  />
+                )}
+
+                {!passed && (
+                  <button
+                    onClick={handleRetry}
+                    className="mt-4 w-full px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
+                  >
+                    Try Again
+                  </button>
+                )}
+
+                <button
+                  onClick={() => navigate("/exams")}
+                  className="mt-3 w-full px-6 py-2 bg-gray-700 text-white rounded-lg hover:bg-gray-800 transition"
+                >
+                  Close
+                </button>
+              </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
 
         {timeUp && (
           <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 z-50">

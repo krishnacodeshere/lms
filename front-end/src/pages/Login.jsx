@@ -11,16 +11,21 @@ function Login({ isOpen, onClose, onRegisterClick }) {
   const { loading, error, success } = useSelector((state) => state.auth);
 
   useEffect(() => {
+    if (!isOpen) return;
     if (success) {
-      if (error?.includes("banned")) {
+      if (typeof error === "string" && error.includes("banned")) {
         toast.warning("Your account is banned. Please contact support.");
         return;
       }
       toast.success("Login successfully!");
       onClose(); // ✅ Close modal
       dispatch(resetAuthState()); // ✅ Reset auth state
+    } else if (error) {
+      const msg = typeof error === "string" ? error : error.message || error.error || "Login failed. Please try again.";
+      toast.error(msg);
+      dispatch(resetAuthState());
     }
-  }, [success, dispatch, onClose]);
+  }, [isOpen, success, error, dispatch, onClose]);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });

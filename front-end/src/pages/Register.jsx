@@ -39,14 +39,19 @@ function Register({ isOpen, onClose, onLoginClick }) {
   });
 
   useEffect(() => {
+    if (!isOpen) return;
     if (success) {
       toast.success("User Registered successfully!");
       // Auto-login after successful registration
       dispatch(loginUser({ email: formData.email, password: formData.password }));
       onClose();
       dispatch(resetAuthState());
+    } else if (error) {
+      const msg = typeof error === "string" ? error : error.message || error.error || "Registration failed. Please try again.";
+      toast.error(msg);
+      dispatch(resetAuthState());
     }
-  }, [success, dispatch, onClose]);
+  }, [isOpen, success, error, dispatch, onClose]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;

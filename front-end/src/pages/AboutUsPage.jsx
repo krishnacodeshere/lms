@@ -57,9 +57,12 @@ const AboutUsPage = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Team Member 1 */}
           <motion.div
-            className="text-center group bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow duration-300"
+            className="text-center group bg-white rounded-xl shadow-sm border border-blue-200 p-6 hover:shadow-md transition-shadow duration-300"
             variants={itemVariants}
           >
+            <span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">
+              Team Lead
+            </span>
             <h3 className="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">
               Krishna Singh
             </h3>
@@ -76,6 +79,9 @@ const AboutUsPage = () => {
             className="text-center group bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow duration-300"
             variants={itemVariants}
           >
+            <span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">
+              Team Member
+            </span>
             <h3 className="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">
               Vansh Chahar
             </h3>
@@ -92,6 +98,9 @@ const AboutUsPage = () => {
             className="text-center group bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow duration-300"
             variants={itemVariants}
           >
+            <span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">
+              Team Member
+            </span>
             <h3 className="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">
               Vivek Shrivastava
             </h3>
@@ -108,6 +117,9 @@ const AboutUsPage = () => {
             className="text-center group bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow duration-300"
             variants={itemVariants}
           >
+            <span className="inline-block mb-3 px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">
+              Team Member
+            </span>
             <h3 className="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">
               Aditya Kumar Daksh
             </h3>

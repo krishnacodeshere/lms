@@ -9,6 +9,7 @@ import AdminExamList from "./pages/AdminExamList.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import DemoCredentialsWidget from "./components/DemoCredentialsWidget.jsx";
 
 
 // Lazy Loading Pages
@@ -27,6 +28,8 @@ const StartExam = lazy(() => import("./pages/StartExam.jsx"));
 const UsersList = lazy(() => import("./components/UsersList.jsx"));
 const UserDetails = lazy(() => import("./components/UserDetails.jsx"));
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard.jsx"));
+const AdminPayments = lazy(() => import("./pages/AdminPayments.jsx"));
+const AdminReports = lazy(() => import("./pages/AdminReports.jsx"));
 const AllCourses = lazy(() => import("./components/AllCourses.jsx"));
 const TrainerExams = lazy(() => import("./components/TrainerExams.jsx"));
 const TrainerCourses = lazy(() => import("./components/TrainerCourses.jsx"));
@@ -77,6 +80,8 @@ function App() {
           <Route path="/admin/usersList" element={<UsersList />} />
           <Route path="/users/:id" element={<UserDetails />} />
           <Route path="/admin/Dash" element={<AdminDashboard />} />
+          <Route path="/admin/payments" element={<AdminPayments />} />
+          <Route path="/admin/reports" element={<AdminReports />} />
           <Route path="/admin/coursesList" element={<AllCourses />} />
           <Route path="/trainer-exams" element={<TrainerExams />} />
           <Route path="/trainer-courses" element={<TrainerCourses />} /> 
@@ -88,7 +93,7 @@ function App() {
       </Suspense>
       <Footer />
       </div>
-
+      <DemoCredentialsWidget />
     </Router>
   );
 }

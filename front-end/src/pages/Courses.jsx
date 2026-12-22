@@ -63,10 +63,10 @@ const CoursesList = () => {
 
         if (durationFilter) {
             filtered = filtered.filter((course) => {
-                const duration = course.duration;
-                if (durationFilter === "short") return duration <= 2;
-                if (durationFilter === "medium") return duration > 2 && duration <= 5;
-                if (durationFilter === "long") return duration > 5;
+                const duration = Number(course.duration) || 0;
+                if (durationFilter === "short") return duration <= 15;
+                if (durationFilter === "medium") return duration > 15 && duration <= 25;
+                if (durationFilter === "long") return duration > 25;
                 return true;
             });
         }
@@ -185,9 +185,9 @@ const CoursesList = () => {
                             onChange={(e) => setDurationFilter(e.target.value)}
                         >
                             <option value="">All</option>
-                            <option value="short">0-2 hours</option>
-                            <option value="medium">2-5 hours</option>
-                            <option value="long">5+ hours</option>
+                            <option value="short">Up to 15 hours</option>
+                            <option value="medium">16-25 hours</option>
+                            <option value="long">25+ hours</option>
                         </select>
                     </div>
 

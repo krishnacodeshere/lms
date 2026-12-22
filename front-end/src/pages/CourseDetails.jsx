@@ -3,6 +3,14 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchCourseById, enrollCourse, getEnrolledCourses } from "../redux/courseSlice";
 
+const getYouTubeEmbedUrl = (url) => {
+  if (!url) return null;
+  const match = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  );
+  return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+};
+
 const CourseDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -179,11 +187,24 @@ const CourseDetails = () => {
                         {/* Video Section */}
                         <div className="col-span-1 md:col-span-3 flex justify-center items-center">
                           {canAccess ? (
-                            <video
-                              src={lesson.videoUrl}
-                              controls
-                              className="w-full md:w-[95%] h-auto max-w-[800px] rounded-md shadow-md"
-                            />
+                            (() => {
+                              const embedUrl = getYouTubeEmbedUrl(lesson.videoUrl);
+                              return embedUrl ? (
+                                <iframe
+                                  src={embedUrl}
+                                  title={lesson.title}
+                                  className="w-full md:w-[95%] aspect-video max-w-[800px] rounded-md shadow-md border-0"
+                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                  allowFullScreen
+                                />
+                              ) : (
+                                <video
+                                  src={lesson.videoUrl}
+                                  controls
+                                  className="w-full md:w-[95%] h-auto max-w-[800px] rounded-md shadow-md"
+                                />
+                              );
+                            })()
                           ) : (
                             <div className="w-full h-[200px] flex items-center justify-center bg-gray-200 text-gray-600 rounded-md shadow-inner text-lg font-semibold">
                               🔒 Enroll to unlock this lesson
