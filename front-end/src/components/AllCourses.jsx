@@ -125,7 +125,7 @@ const AllCourses = () => {
                         {currentCourses.map((course) => (
                             <CourseCard
                                 key={course._id}
-                                image={course.thumbnail || "/placeholder.png"}
+                                image={course.thumbnail || "/placeholder.svg"}
                                 category={course.category || "General"}
                                 heading={course.title || "Untitled Course"}
                                 level={course.courseLevel || "Beginner"}
@@ -146,7 +146,7 @@ const AllCourses = () => {
                             {pendingCourses.map((course) => (
                                 <div key={course._id} className="border p-4 rounded-lg shadow-md bg-white">
                                     <CourseCard
-                                        image={course.thumbnail || "/placeholder.png"}
+                                        image={course.thumbnail || "/placeholder.svg"}
                                         category={course.category || "General"}
                                         heading={course.title || "Untitled Course"}
                                         level={course.courseLevel || "Beginner"}

@@ -44,8 +44,7 @@ const testimonialsData = [
     role: "DevOps Engineer",
     testimonial:
       "The Next.js tips were incredibly useful. I implemented them in my real-world project.",
-    image:
-      "https://watermark.lovepik.com/photo/20220316/large/lovepik-professional-business-woman-elite-image-picture_502367423.jpg",
+    image: "/images/eve.svg",
   },
   {
     id: 6,

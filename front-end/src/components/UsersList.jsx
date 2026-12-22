@@ -103,7 +103,7 @@ const AdminDashboard = () => {
                         {currentUsers.map((user) => (
                             <div key={user._id} className="bg-gray-100 p-4 rounded-lg shadow-md flex flex-col items-center">
                                 <img
-                                    src={user.profilePicture || "/default-avatar.png"}
+                                    src={user.profilePicture || "/default-avatar.svg"}
                                     alt={user.fullName}
                                     className="w-24 h-24 rounded-full border-2 border-gray-300 object-cover"
                                 />

@@ -77,7 +77,7 @@ const Profile = () => {
         <div className="relative">
           <button onClick={() => setModalOpen(true)} className="focus:outline-none">
             <img
-              src={preview || currentUser.profilePicture || "/default-avatar.png"}
+              src={preview || currentUser.profilePicture || "/default-avatar.svg"}
               alt="Profile"
               className="w-28 h-28 md:w-32 md:h-32 rounded-full border-4 border-blue-400 shadow-xl object-cover"
             />
@@ -115,7 +115,7 @@ const Profile = () => {
           >
             <h3 className="text-xl font-semibold mb-4">Update Profile Picture</h3>
             <img
-              src={preview || currentUser.profilePicture || "/default-avatar.png"}
+              src={preview || currentUser.profilePicture || "/default-avatar.svg"}
               alt="Preview"
               className="w-full h-64 object-cover rounded-lg mb-4"
             />

@@ -54,58 +54,68 @@ const AboutUsPage = () => {
         variants={itemVariants}
       >
         <h2 className="text-3xl font-semibold mb-8 text-center text-gray-800">Meet the Team</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Team Member 1 */}
           <motion.div
-            className="text-center group"
+            className="text-center group bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow duration-300"
             variants={itemVariants}
           >
-            <img
-              src="/images/team-member1.jpg"
-              alt="John Doe"
-              className="w-48 h-48 rounded-full mx-auto mb-4 object-cover group-hover:scale-105 transition-transform duration-300"
-            />
             <h3 className="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">
-              John Doe
+              Krishna Singh
             </h3>
-            <p className="text-gray-600 group-hover:text-blue-500 transition-colors duration-300">
-              Co-Founder & CEO
+            <p className="text-gray-600 group-hover:text-blue-500 transition-colors duration-300 mt-1">
+              BCA Student (3rd Year)
+            </p>
+            <p className="text-sm text-gray-500 mt-1">
+              Roll No: 2408221790016
             </p>
           </motion.div>
 
           {/* Team Member 2 */}
           <motion.div
-            className="text-center group"
+            className="text-center group bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow duration-300"
             variants={itemVariants}
           >
-            <img
-              src="/images/team-member2.jpg"
-              alt="Jane Smith"
-              className="w-48 h-48 rounded-full mx-auto mb-4 object-cover group-hover:scale-105 transition-transform duration-300"
-            />
             <h3 className="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">
-              Jane Smith
+              Vansh Chahar
             </h3>
-            <p className="text-gray-600 group-hover:text-blue-500 transition-colors duration-300">
-              Lead Developer
+            <p className="text-gray-600 group-hover:text-blue-500 transition-colors duration-300 mt-1">
+              BCA Student (3rd Year)
+            </p>
+            <p className="text-sm text-gray-500 mt-1">
+              Roll No: 2408221790027
             </p>
           </motion.div>
 
           {/* Team Member 3 */}
           <motion.div
-            className="text-center group"
+            className="text-center group bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow duration-300"
             variants={itemVariants}
           >
-            <img
-              src="/images/team-member3.jpg"
-              alt="Alice Johnson"
-              className="w-48 h-48 rounded-full mx-auto mb-4 object-cover group-hover:scale-105 transition-transform duration-300"
-            />
             <h3 className="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">
-              Alice Johnson
+              Vivek Shrivastava
             </h3>
-            <p className="text-gray-600 group-hover:text-blue-500 transition-colors duration-300">
-              UX/UI Designer
+            <p className="text-gray-600 group-hover:text-blue-500 transition-colors duration-300 mt-1">
+              BCA Student (3rd Year)
+            </p>
+            <p className="text-sm text-gray-500 mt-1">
+              Roll No: 2408221790029
+            </p>
+          </motion.div>
+
+          {/* Team Member 4 */}
+          <motion.div
+            className="text-center group bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow duration-300"
+            variants={itemVariants}
+          >
+            <h3 className="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">
+              Aditya Kumar Daksh
+            </h3>
+            <p className="text-gray-600 group-hover:text-blue-500 transition-colors duration-300 mt-1">
+              BCA Student (3rd Year)
+            </p>
+            <p className="text-sm text-gray-500 mt-1">
+              Roll No: 2408221790004
             </p>
           </motion.div>
         </div>

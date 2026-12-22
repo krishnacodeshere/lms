@@ -50,7 +50,7 @@ const UserDetails = () => {
         <div className="text-center">
           {/* Profile Picture */}
           <img
-            src={user.profilePicture || "/default-avatar.png"}
+            src={user.profilePicture || "/default-avatar.svg"}
             alt={user.fullName}
             className="w-28 h-28 mx-auto rounded-full border-2 border-gray-300 object-cover"
           />

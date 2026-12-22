@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <linearGradient id="courseBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#courseBg)"/>
+  <circle cx="680" cy="90" r="140" fill="#3b82f6" opacity="0.18"/>
+  <circle cx="120" cy="390" r="180" fill="#60a5fa" opacity="0.12"/>
+  <g transform="translate(340, 145)">
+    <rect x="0" y="0" width="120" height="84" rx="12" fill="none" stroke="#93c5fd" stroke-width="6"/>
+    <path d="M42 28 L42 56 L68 42 Z" fill="#93c5fd"/>
+    <line x1="28" y1="102" x2="92" y2="102" stroke="#93c5fd" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="400" y="305" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="700" fill="#ffffff" text-anchor="middle" letter-spacing="2">DEVDOJO</text>
+  <text x="400" y="340" font-family="system-ui, -apple-system, sans-serif" font-size="18" fill="#bfdbfe" text-anchor="middle">Course Preview</text>
+</svg>
