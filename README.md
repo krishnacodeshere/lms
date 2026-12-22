@@ -57,15 +57,7 @@ Start the development servers:
 
 👥 Contributors:
 
-@TheArshadKhan (Project Owner)
-
-@Divyanshi2408 (Project Owner) ##Backend
-
-@Krishna-2115 (Project Owner)
-
-@shivamgoswamihere (Project Owner)
-
-@YashPal7464 (Project Owner)
+@ Krishna Singh (BCA 3rd year - Project Owner)
 
 ### 📌 Contributing Guidelines:
 
