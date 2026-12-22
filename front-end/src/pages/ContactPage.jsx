@@ -29,7 +29,8 @@ const ContactPage = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.post('http://localhost:5000/api/contact', formData);
+      const apiBase = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/+$/, "");
+      const response = await axios.post(`${apiBase}/api/contact`, formData);
       console.log(response.data);
 
       // Show success message

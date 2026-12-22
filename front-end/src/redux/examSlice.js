@@ -3,7 +3,8 @@ import axios from "axios";
 import Cookies from "js-cookie"; // ✅ Import js-cookie
 
 // Define the base API URL
-const API_BASE_URL = "http://localhost:5000/api/exams";
+const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:5000").replace(/\/+$/, "");
+const API_BASE_URL = `${API_BASE}/api/exams`;
 
 // ✅ Function to check if the token is valid
 const isTokenValid = (token) => {

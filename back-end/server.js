@@ -21,19 +21,27 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/public", express.static("public"));
 
 
-app.use(cors({
-    origin: "http://localhost:5173", 
-    credentials: true,              
-    methods: ["GET", "POST", "PUT","PATCH", "DELETE"],
-    allowedHeaders: ["Content-Type", "Authorization"]
-}));
-app.options("*", cors()); // Handle preflight requests globally
-app.use((req, res, next) => {
-  res.header("Access-Control-Allow-Origin", "http://localhost:5173"); // Allow frontend
-  res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE");
-  res.header("Access-Control-Allow-Headers", "Authorization, Content-Type");
-  next();
-});
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://lms-project-mocha-pi.vercel.app",
+    process.env.FRONTEND_URL,
+].filter(Boolean);
+
+const corsOptions = {
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error(`Not allowed by CORS: ${origin}`));
+        }
+    },
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+};
+
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions)); // Handle preflight requests globally
 
 connectDB();
 
