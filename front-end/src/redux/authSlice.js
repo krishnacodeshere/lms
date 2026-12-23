@@ -21,7 +21,7 @@ export const registerUser = createAsyncThunk(
 
       return { token, user };
     } catch (error) {
-      return rejectWithValue(error.response.data);
+      return rejectWithValue(error.response?.data || "Request failed. Please check your connection.");
     }
   }
 );
@@ -40,7 +40,7 @@ export const loginUser = createAsyncThunk(
 
       return { token, user };
     } catch (error) {
-      return rejectWithValue(error.response.data);
+      return rejectWithValue(error.response?.data || "Request failed. Please check your connection.");
     }
   }
 );
@@ -69,7 +69,7 @@ export const changePassword = createAsyncThunk(
 
       return response.data;
     } catch (error) {
-      return rejectWithValue(error.response.data);
+      return rejectWithValue(error.response?.data || "Request failed. Please check your connection.");
     }
   }
 );

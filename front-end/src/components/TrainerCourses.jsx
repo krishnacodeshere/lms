@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { fetchTrainerCourses } from "../redux/courseSlice";
 import CourseCard from "../components/CourseCard";
+import Loader from "./Loader";
 import { useNavigate } from "react-router-dom";
 
 const TrainerCourses = () => {
@@ -26,7 +27,7 @@ const TrainerCourses = () => {
         <h2 className="text-2xl font-bold text-gray-800 mb-6">Your Created Courses</h2>
 
         {/* Loading & Error Handling */}
-        {loading && <p className="text-center text-gray-600">Loading your courses...</p>}
+        {loading && <Loader message="Loading your courses..." />}
         {error && <p className="text-center text-red-500">{error}</p>}
         {trainerCourses.length === 0 && !loading && !error && (
           <p className="text-center text-gray-600">No courses found.</p>

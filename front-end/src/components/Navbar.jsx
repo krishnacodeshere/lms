@@ -64,7 +64,7 @@ function Navbar() {
 
   return (
     <>
-      <header className="w-full fixed z-50 bg-white shadow-md">
+      <header className="w-full fixed top-0 left-0 z-50 bg-white shadow-md">
         <div className="flex justify-between items-center px-6 md:px-10 py-3 text-gray-800">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">

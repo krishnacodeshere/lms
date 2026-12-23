@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchAdminStats } from "../redux/adminSlice";
 import { FiUsers, FiBook, FiClipboard, FiDollarSign, FiBarChart, FiHome } from "react-icons/fi";
 import { Link } from "react-router-dom";
+import Loader from "../components/Loader";
 
 const AdminDashboard = () => {
   const dispatch = useDispatch();
@@ -52,7 +53,7 @@ const AdminDashboard = () => {
       <main className="flex-1 p-6">
         <h2 className="text-3xl font-bold mb-6">Welcome, Admin!</h2>
 
-        {loading && <p>Loading stats...</p>}
+        {loading && <Loader message="Loading stats..." />}
         {error && <p className="text-red-500">{error}</p>}
 
         {/* Dashboard Stats */}

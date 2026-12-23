@@ -60,38 +60,38 @@ function App() {
   return (
     <Router>
       <Navbar />
-      <ToastContainer position="top-right" autoClose={3000} />
-      <div className="pt-12 bg-gray-200"> 
-      <Suspense fallback={<LoadingScreen />}>
-        
-      <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/CourseDetails/:id" element={<CourseDetails />} />
-          <Route path="/TrainerCourseDetails/:id" element={<TrainerCourseDetails />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/courseForm" element={<CourseForm />} />
-          <Route path="/courses" element={<CoursesList />} />
-          <Route path="/updateUser" element={<UpdateUserDetails />} />
-          <Route path="/create-exam" element={<CreateExam />} />
-          <Route path="/exams" element={<ExamList />} />
-          <Route path="/about-us" element={<AboutUsPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/exam/start/:examId" element={<StartExam />} />
-          <Route path="/admin/usersList" element={<UsersList />} />
-          <Route path="/users/:id" element={<UserDetails />} />
-          <Route path="/admin/Dash" element={<AdminDashboard />} />
-          <Route path="/admin/payments" element={<AdminPayments />} />
-          <Route path="/admin/reports" element={<AdminReports />} />
-          <Route path="/admin/coursesList" element={<AllCourses />} />
-          <Route path="/trainer-exams" element={<TrainerExams />} />
-          <Route path="/trainer-courses" element={<TrainerCourses />} /> 
-          <Route path="/exams/edit/:examId" element={<EditExam />} /> 
-          <Route path="/admin/exams" element={<AdminExamList />} /> 
-          <Route path="*" element={<NotFound />} /> 
-        </Routes>
-      
-      </Suspense>
-      <Footer />
+      <ToastContainer position="top-right" autoClose={4000} style={{ top: "72px", zIndex: 9999 }} />
+      <div className="min-h-screen flex flex-col pt-16 bg-gray-200">
+        <main className="flex-1 flex flex-col">
+          <Suspense fallback={<LoadingScreen />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/CourseDetails/:id" element={<CourseDetails />} />
+              <Route path="/TrainerCourseDetails/:id" element={<TrainerCourseDetails />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/courseForm" element={<CourseForm />} />
+              <Route path="/courses" element={<CoursesList />} />
+              <Route path="/updateUser" element={<UpdateUserDetails />} />
+              <Route path="/create-exam" element={<CreateExam />} />
+              <Route path="/exams" element={<ExamList />} />
+              <Route path="/about-us" element={<AboutUsPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/exam/start/:examId" element={<StartExam />} />
+              <Route path="/admin/usersList" element={<UsersList />} />
+              <Route path="/users/:id" element={<UserDetails />} />
+              <Route path="/admin/Dash" element={<AdminDashboard />} />
+              <Route path="/admin/payments" element={<AdminPayments />} />
+              <Route path="/admin/reports" element={<AdminReports />} />
+              <Route path="/admin/coursesList" element={<AllCourses />} />
+              <Route path="/trainer-exams" element={<TrainerExams />} />
+              <Route path="/trainer-courses" element={<TrainerCourses />} />
+              <Route path="/exams/edit/:examId" element={<EditExam />} />
+              <Route path="/admin/exams" element={<AdminExamList />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </main>
+        <Footer />
       </div>
       <DemoCredentialsWidget />
     </Router>

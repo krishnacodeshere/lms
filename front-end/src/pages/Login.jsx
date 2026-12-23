@@ -22,7 +22,7 @@ function Login({ isOpen, onClose, onRegisterClick }) {
       dispatch(resetAuthState()); // ✅ Reset auth state
     } else if (error) {
       const msg = typeof error === "string" ? error : error.message || error.error || "Login failed. Please try again.";
-      toast.error(msg);
+      toast.error(msg, { toastId: msg });
       dispatch(resetAuthState());
     }
   }, [isOpen, success, error, dispatch, onClose]);
@@ -33,7 +33,7 @@ function Login({ isOpen, onClose, onRegisterClick }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    dispatch(loginUser(formData));
+    dispatch(loginUser({ ...formData, email: formData.email.trim() }));
   };
 
   if (!isOpen) return null; // ✅ Ensure modal doesn't render when `isOpen` is false

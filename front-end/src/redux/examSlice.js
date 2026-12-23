@@ -371,11 +371,18 @@ const examSlice = createSlice({
   extraReducers: (builder) => {
     builder
       // Fetch Exams
+      .addCase(fetchExams.pending, (state) => {
+        state.loading = true;
+        state.status = "loading";
+        state.error = null;
+      })
       .addCase(fetchExams.fulfilled, (state, action) => {
+        state.loading = false;
         state.exams = action.payload;
         state.status = "succeeded";
       })
       .addCase(fetchExams.rejected, (state, action) => {
+        state.loading = false;
         state.error = action.payload;
         state.status = "failed";
       })

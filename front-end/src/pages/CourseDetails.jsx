@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchCourseById, enrollCourse, getEnrolledCourses } from "../redux/courseSlice";
+import { toast } from "react-toastify";
+import Loader from "../components/Loader";
 
 const getYouTubeEmbedUrl = (url) => {
   if (!url) return null;
@@ -25,9 +27,43 @@ const CourseDetails = () => {
     if (token) dispatch(getEnrolledCourses());  // Fetch enrolled courses
   }, [dispatch, id, token]);
 
-  if (loading) return <p className="text-center text-lg">Loading course details...</p>;
-  if (error) return <p className="text-red-500 text-center">{error}</p>;
-  if (!selectedCourse) return <p className="text-center">Course not found.</p>;
+  if (loading) {
+    return <Loader fullPage message="Loading course details..." />;
+  }
+  if (error) {
+    return (
+      <div className="flex-1 flex flex-col items-center justify-center py-20 px-4 text-center">
+        <p className="text-red-600 font-semibold text-lg mb-4">{error}</p>
+        <div className="flex gap-3">
+          <button
+            onClick={() => id && dispatch(fetchCourseById(id))}
+            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
+          >
+            Retry
+          </button>
+          <button
+            onClick={() => navigate("/courses")}
+            className="px-4 py-2 bg-gray-700 text-white rounded hover:bg-gray-800 transition"
+          >
+            Back to Courses
+          </button>
+        </div>
+      </div>
+    );
+  }
+  if (!selectedCourse) {
+    return (
+      <div className="flex-1 flex flex-col items-center justify-center py-20 px-4 text-center">
+        <p className="text-gray-700 text-lg mb-4">Course not found.</p>
+        <button
+          onClick={() => navigate("/courses")}
+          className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
+        >
+          Back to Courses
+        </button>
+      </div>
+    );
+  }
 
   const handleToggleLessons = () => {
     setShowLessons(!showLessons);
@@ -41,17 +77,18 @@ const CourseDetails = () => {
 
   const handleEnroll = async () => {
     if (!token) {
-      alert("Please login to enroll.");
+      toast.warning("Please login to enroll.", { toastId: "login-to-enroll" });
       return;
     }
 
     if (isAlreadyEnrolled) {
-      alert("You are already enrolled in this course.");
+      toast.info("You are already enrolled in this course.", { toastId: "already-enrolled" });
       return;
     }
 
     try {
       await dispatch(enrollCourse(selectedCourse._id)).unwrap();
+      toast.success("Enrolled in course successfully!");
 
       // ✅ Immediately update Redux state without needing a refresh
       dispatch(getEnrolledCourses());

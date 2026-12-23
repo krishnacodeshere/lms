@@ -68,22 +68,24 @@ function Register({ isOpen, onClose, onLoginClick }) {
   const handleFileChange = async (e) => {
     const file = e.target.files[0];
     if (file) {
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("upload_preset", "my_preset");
-
-      try {
-        const res = await fetch("https://api.cloudinary.com/v1_1/drhk6uycr/image/upload", {
-          method: "POST",
-          body: formData,
-        });
-
-        const data = await res.json();
-        setFormData((prev) => ({ ...prev, profilePicture: data.secure_url })); // Cloudinary image URL
-        setImagePreview(data.secure_url);
-      } catch (error) {
-        console.error("Image upload error:", error);
-      }
+      // Cloudinary upload temporarily disabled
+      // const formData = new FormData();
+      // formData.append("file", file);
+      // formData.append("upload_preset", "my_preset");
+      //
+      // try {
+      //   const res = await fetch("https://api.cloudinary.com/v1_1/drhk6uycr/image/upload", {
+      //     method: "POST",
+      //     body: formData,
+      //   });
+      //
+      //   const data = await res.json();
+      //   setFormData((prev) => ({ ...prev, profilePicture: data.secure_url })); // Cloudinary image URL
+      //   setImagePreview(data.secure_url);
+      // } catch (error) {
+      //   console.error("Image upload error:", error);
+      // }
+      setImagePreview(URL.createObjectURL(file));
     }
   };
 

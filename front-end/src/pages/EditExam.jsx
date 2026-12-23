@@ -8,6 +8,7 @@ import {
 } from "../redux/examSlice"; // Update paths if necessary
 import { useParams, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify"
+import Loader from "../components/Loader";
 
 const EditExamPage = () => {
   const { examId } = useParams(); // Get exam ID from URL
@@ -132,7 +133,7 @@ const EditExamPage = () => {
     }
   };
 
-  if (loading) return <p>Loading exam details...</p>;
+  if (loading) return <Loader fullPage message="Loading exam details..." />;
   if (error) {
     const errorMessage =
       typeof error === "string" ? error : JSON.stringify(error);

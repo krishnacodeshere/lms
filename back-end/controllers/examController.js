@@ -2,7 +2,7 @@ const Exam = require("../models/Exam");
 const Question = require("../models/Question");
 const User = require("../models/User");
 const PDFDocument = require("pdfkit");
-const cloudinary = require("../config/cloudinary");
+// const cloudinary = require("../config/cloudinary"); // Cloudinary temporarily disabled
 const { Readable } = require("stream"); // ✅ To upload from memory
 const Result = require("../models/Result"); // Ensure you have the correct model
 const mongoose = require("mongoose");
@@ -501,28 +501,32 @@ exports.generateCertificate = async (req, res) => {
       const buffer = Buffer.concat(pdfBuffer);
       const stream = Readable.from(buffer);
 
-      // Upload to Cloudinary
-      cloudinary.uploader.upload_stream(
-        {
-          folder: "certificates",
-          public_id: `certificate_${userId}_${examId}`,
-          resource_type: "raw",
-          format: "pdf",
-        },
-        async (error, uploadResult) => {
-          if (error) {
-            return res.status(500).json({ success: false, message: "Certificate upload failed" });
-          }
-
-          await Result.findByIdAndUpdate(result._id, { certificateUrl: uploadResult.secure_url }, { new: true });
-
-          return res.status(200).json({
-            success: true,
-            message: "Certificate generated successfully",
-            certificateUrl: uploadResult.secure_url,
-          });
-        }
-      ).end(buffer);
+      // Upload to Cloudinary (temporarily disabled)
+      // cloudinary.uploader.upload_stream(
+      //   {
+      //     folder: "certificates",
+      //     public_id: `certificate_${userId}_${examId}`,
+      //     resource_type: "raw",
+      //     format: "pdf",
+      //   },
+      //   async (error, uploadResult) => {
+      //     if (error) {
+      //       return res.status(500).json({ success: false, message: "Certificate upload failed" });
+      //     }
+      //
+      //     await Result.findByIdAndUpdate(result._id, { certificateUrl: uploadResult.secure_url }, { new: true });
+      //
+      //     return res.status(200).json({
+      //       success: true,
+      //       message: "Certificate generated successfully",
+      //       certificateUrl: uploadResult.secure_url,
+      //     });
+      //   }
+      // ).end(buffer);
+      return res.status(503).json({
+        success: false,
+        message: "Certificate upload is temporarily disabled.",
+      });
     });
 
     // Draw border

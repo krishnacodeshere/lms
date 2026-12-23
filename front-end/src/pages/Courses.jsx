@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchAllCourses } from "../redux/courseSlice";
 import { useLocation } from "react-router-dom";
 import CourseCard from "../components/CourseCard";
+import Loader from "../components/Loader";
 import { motion } from "framer-motion";
 
 const CoursesList = () => {
@@ -100,10 +101,8 @@ const CoursesList = () => {
 
     if (loading) {
         return (
-            <div className="p-6 bg-gray-100">
-                <h1 className="text-4xl font-extrabold text-center mb-8 text-gray-800">
-                    Loading Courses...
-                </h1>
+            <div className="p-6 bg-gray-100 flex-1">
+                <Loader message="Loading courses..." />
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
                     {[...Array(8)].map((_, idx) => (
                         <div key={idx} className="bg-white p-4 rounded-lg shadow animate-pulse">
@@ -118,7 +117,19 @@ const CoursesList = () => {
         );
     }
 
-    if (error) return <p className="text-red-500 text-center">{error}</p>;
+    if (error) {
+        return (
+            <div className="flex-1 flex flex-col items-center justify-center py-20 px-4 text-center">
+                <p className="text-red-600 font-semibold text-lg mb-4">{error}</p>
+                <button
+                    onClick={() => dispatch(fetchAllCourses())}
+                    className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
+                >
+                    Retry
+                </button>
+            </div>
+        );
+    }
 
     return (
         <div className="p-6 bg-gray-200">

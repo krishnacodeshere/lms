@@ -1,7 +1,7 @@
 const Course = require("../models/Course");
 const Lesson = require("../models/Lesson");
 const User = require("../models/User");
-const cloudinary = require("../config/cloudinary");
+// const cloudinary = require("../config/cloudinary"); // Cloudinary temporarily disabled
 
 // ✅ Create Course (Trainers Only, Requires Admin Approval)
 const createCourse = async (req, res) => {
@@ -149,6 +149,8 @@ const getPendingCourses = async (req, res) => {
     }
 };
 
+const jwt = require("jsonwebtoken");
+
 const getCourse = async (req, res) => {
     try {
         const course = await Course.findById(req.params.id)
@@ -159,9 +161,27 @@ const getCourse = async (req, res) => {
             return res.status(404).json({ success: false, message: "Course not found" });
         }
 
-        // Ensure only approved courses are accessible
-        if (course.status !== "approved" && req.user.role !== "admin" && req.user.id !== course.trainer.toString()) {
-            return res.status(403).json({ success: false, message: "This course is not available" });
+        // Ensure only approved courses are accessible (unless admin or course trainer)
+        if (course.status !== "approved") {
+            let user = req.user || null;
+            if (!user && req.headers.authorization?.startsWith("Bearer ")) {
+                try {
+                    const token = req.headers.authorization.split(" ")[1];
+                    if (token && token !== "null" && token !== "undefined") {
+                        user = jwt.verify(token, process.env.JWT_SECRET);
+                    }
+                } catch {
+                    user = null;
+                }
+            }
+
+            const trainerId = course.trainer?._id?.toString() || course.trainer?.toString();
+            const isAdmin = user?.role === "admin";
+            const isOwner = user?.id && trainerId && user.id === trainerId;
+
+            if (!isAdmin && !isOwner) {
+                return res.status(403).json({ success: false, message: "This course is not available" });
+            }
         }
 
         res.status(200).json({ success: true, course });
@@ -193,27 +213,27 @@ const updateCourse = async (req, res) => {
             return res.status(403).json({ message: "Unauthorized to update this course" });
         }
 
-        // ✅ Handle thumbnail upload if provided
-        if (req.files?.thumbnail) {
-            const file = req.files.thumbnail[0];
-
-            // Upload new thumbnail to Cloudinary
-            const uploadResponse = await cloudinary.uploader.upload(file.path, {
-                folder: "course_thumbnails"
-            });
-
-            // Delete old thumbnail if it exists
-            if (course.thumbnail) {
-                try {
-                    const oldPublicId = course.thumbnail.split("/").pop().split(".")[0];
-                    await cloudinary.uploader.destroy(`course_thumbnails/${oldPublicId}`);
-                } catch (error) {
-                    console.error("Failed to delete old thumbnail:", error);
-                }
-            }
-
-            updates.thumbnail = uploadResponse.secure_url;
-        }
+        // ✅ Handle thumbnail upload if provided (Cloudinary temporarily disabled)
+        // if (req.files?.thumbnail) {
+        //     const file = req.files.thumbnail[0];
+        //
+        //     // Upload new thumbnail to Cloudinary
+        //     const uploadResponse = await cloudinary.uploader.upload(file.path, {
+        //         folder: "course_thumbnails"
+        //     });
+        //
+        //     // Delete old thumbnail if it exists
+        //     if (course.thumbnail) {
+        //         try {
+        //             const oldPublicId = course.thumbnail.split("/").pop().split(".")[0];
+        //             await cloudinary.uploader.destroy(`course_thumbnails/${oldPublicId}`);
+        //         } catch (error) {
+        //             console.error("Failed to delete old thumbnail:", error);
+        //         }
+        //     }
+        //
+        //     updates.thumbnail = uploadResponse.secure_url;
+        // }
 
         // ✅ Handle syllabus update
         if (updates.syllabus) {
@@ -236,61 +256,61 @@ const updateCourse = async (req, res) => {
             }
         }
 
-               // ✅ Handle lesson video updates
-               if (req.files?.lessonVideos) {
-                const videoFiles = req.files.lessonVideos;
-                const lessonUpdates = JSON.parse(req.body.lessonUpdates || "[]");
-    
-                for (let i = 0; i < lessonUpdates.length; i++) {
-                    const lessonUpdate = lessonUpdates[i];
-                    const { _id, title, description } = lessonUpdate;
-                    
-                    let newVideoUrl = null;
-    
-                    // ✅ Upload new video if a new file is provided
-                    if (videoFiles[i]) {
-                        const uploadResponse = await cloudinary.uploader.upload(videoFiles[i].path, {
-                            resource_type: "video",
-                            folder: "lesson_videos"
-                        });
-    
-                        newVideoUrl = uploadResponse.secure_url;
-    
-                        // ✅ Delete old video if updating an existing lesson
-                        if (_id) {
-                            const lesson = await Lesson.findById(_id);
-                            if (lesson && lesson.videoUrl) {
-                                try {
-                                    const oldVideoPublicId = lesson.videoUrl.split("/").pop().split(".")[0];
-                                    await cloudinary.uploader.destroy(`lesson_videos/${oldVideoPublicId}`, { resource_type: "video" });
-                                } catch (error) {
-                                    console.error("Failed to delete old video:", error);
-                                }
-                            }
-                        }
-                    }
-    
-                    if (_id) {
-                        // ✅ Update existing lesson
-                        await Lesson.findByIdAndUpdate(_id, {
-                            title,
-                            description,
-                            videoUrl: newVideoUrl || lessonUpdate.videoUrl  // Keep old URL if no new video
-                        });
-                    } else {
-                        // ✅ Create new lesson
-                        const newLesson = new Lesson({
-                            course: courseId,
-                            title,
-                            description,
-                            videoUrl: newVideoUrl
-                        });
-    
-                        await newLesson.save();
-                        course.lessons.push(newLesson._id);
-                    }
-                }
-            }
+        // ✅ Handle lesson video updates (Cloudinary temporarily disabled)
+        // if (req.files?.lessonVideos) {
+        //     const videoFiles = req.files.lessonVideos;
+        //     const lessonUpdates = JSON.parse(req.body.lessonUpdates || "[]");
+        //
+        //     for (let i = 0; i < lessonUpdates.length; i++) {
+        //         const lessonUpdate = lessonUpdates[i];
+        //         const { _id, title, description } = lessonUpdate;
+        //
+        //         let newVideoUrl = null;
+        //
+        //         // ✅ Upload new video if a new file is provided
+        //         if (videoFiles[i]) {
+        //             const uploadResponse = await cloudinary.uploader.upload(videoFiles[i].path, {
+        //                 resource_type: "video",
+        //                 folder: "lesson_videos"
+        //             });
+        //
+        //             newVideoUrl = uploadResponse.secure_url;
+        //
+        //             // ✅ Delete old video if updating an existing lesson
+        //             if (_id) {
+        //                 const lesson = await Lesson.findById(_id);
+        //                 if (lesson && lesson.videoUrl) {
+        //                     try {
+        //                         const oldVideoPublicId = lesson.videoUrl.split("/").pop().split(".")[0];
+        //                         await cloudinary.uploader.destroy(`lesson_videos/${oldVideoPublicId}`, { resource_type: "video" });
+        //                     } catch (error) {
+        //                         console.error("Failed to delete old video:", error);
+        //                     }
+        //                 }
+        //             }
+        //         }
+        //
+        //         if (_id) {
+        //             // ✅ Update existing lesson
+        //             await Lesson.findByIdAndUpdate(_id, {
+        //                 title,
+        //                 description,
+        //                 videoUrl: newVideoUrl || lessonUpdate.videoUrl  // Keep old URL if no new video
+        //             });
+        //         } else {
+        //             // ✅ Create new lesson
+        //             const newLesson = new Lesson({
+        //                 course: courseId,
+        //                 title,
+        //                 description,
+        //                 videoUrl: newVideoUrl
+        //             });
+        //
+        //             await newLesson.save();
+        //             course.lessons.push(newLesson._id);
+        //         }
+        //     }
+        // }
         // ✅ Apply partial updates
         Object.assign(course, updates);
         const updatedCourse = await course.save();

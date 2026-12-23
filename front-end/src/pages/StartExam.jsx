@@ -6,6 +6,7 @@ import {
   submitResult,
 } from "../redux/examSlice";
 import CertificateModal from "../components/CertificateModal.jsx";
+import Loader from "../components/Loader.jsx";
 
 const StartExam = () => {
   const { examId } = useParams();
@@ -36,7 +37,7 @@ const StartExam = () => {
     }
   }, [timeLeft, showResult]);
 
-  if (!exam) return <div className="flex items-center justify-center h-screen text-gray-600">Loading Exam...</div>;
+  if (!exam) return <Loader fullPage message="Loading exam..." />;
   if (!exam.questions || exam.questions.length === 0) return <div className="flex items-center justify-center h-screen text-red-500">No questions available.</div>;
 
   const currentQuestion = exam.questions[currentQuestionIndex];

@@ -7,6 +7,7 @@ import { getEnrolledCourses } from "../redux/courseSlice";
 import EnrolledCourses from "../components/EnrolledCourses";
 import ExamResults from "../components/ExamResults";
 import { motion } from "framer-motion";
+import Loader from "../components/Loader";
 import ChangePasswordModal from "./ChangePassword";
 
 const Profile = () => {
@@ -49,15 +50,29 @@ const Profile = () => {
   };
 
   if (loading) {
+    return <Loader fullPage message="Loading profile..." />;
+  }
+
+  if (error) {
     return (
-      <div className="flex justify-center items-center h-[60vh]">
-        <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-blue-500 border-opacity-70"></div>
+      <div className="flex-1 flex flex-col items-center justify-center py-20 px-4 text-center">
+        <p className="text-red-600 font-semibold text-lg mb-4">{error}</p>
+        <button
+          onClick={() => dispatch(fetchCurrentUser())}
+          className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition"
+        >
+          Retry
+        </button>
       </div>
     );
   }
-
-  if (error) return <p className="text-red-500 text-center">{error}</p>;
-  if (!currentUser) return <p className="text-center">No user profile found.</p>;
+  if (!currentUser) {
+    return (
+      <div className="flex-1 flex items-center justify-center py-20 px-4">
+        <p className="text-center text-gray-700 text-lg">No user profile found.</p>
+      </div>
+    );
+  }
 
   return (
     <motion.div

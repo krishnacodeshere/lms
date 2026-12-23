@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { FiUsers, FiBook, FiClipboard, FiDollarSign, FiBarChart, FiHome } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import CourseCard from "../components/CourseCard";
+import Loader from "./Loader";
 
 const AllCourses = () => {
     const dispatch = useDispatch();
@@ -117,7 +118,7 @@ const AllCourses = () => {
                     />
                 </div>
 
-                {loading && <p className="text-center text-gray-600">Loading courses...</p>}
+                {loading && <Loader message="Loading courses..." />}
                 {error && <p className="text-center text-red-500">{error}</p>}
 
                 {!loading && !error && currentCourses.length > 0 ? (

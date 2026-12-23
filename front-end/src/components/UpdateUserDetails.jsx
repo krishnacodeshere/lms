@@ -3,6 +3,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchCurrentUser, updateUser } from "../redux/userSlice";
 import {Link, useNavigate } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
+import { toast } from "react-toastify";
+import Loader from "./Loader";
 
 const Settings = () => {
   const dispatch = useDispatch();
@@ -74,10 +76,11 @@ const Settings = () => {
     e.preventDefault();
     try {
       await dispatch(updateUser({ id: currentUser._id, updates: formData })).unwrap();
-      alert("Profile updated successfully!");
+      toast.success("Profile updated successfully!");
       navigate("/profile");
     } catch (error) {
-      alert("Failed to update profile!");
+      const msg = typeof error === "string" ? error : error?.message || "Failed to update profile!";
+      toast.error(msg, { toastId: msg });
     }
   };
 
@@ -89,7 +92,7 @@ const Settings = () => {
       <h2 className="text-2xl font-bold mb-5">Update Details</h2>
 
       {error && <p className="text-red-500">{error}</p>}
-      {loading && <p className="text-gray-500">Loading...</p>}
+      {loading && <Loader message="Loading profile details..." />}
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label className="block text-sm font-medium">Full Name</label>

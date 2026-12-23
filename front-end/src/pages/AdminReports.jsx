@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { fetchAdminStats } from "../redux/adminSlice";
 import { FiUsers, FiBook, FiClipboard, FiArrowLeft, FiBarChart2 } from "react-icons/fi";
+import Loader from "../components/Loader";
 
 const AdminReports = () => {
   const dispatch = useDispatch();
@@ -65,7 +66,7 @@ const AdminReports = () => {
           Live platform overview powered by your MongoDB statistics.
         </p>
 
-        {loading && <p className="text-gray-600 mb-4">Loading analytics...</p>}
+        {loading && <Loader message="Loading analytics..." />}
         {error && <p className="text-red-500 mb-4">{error}</p>}
 
         {/* Summary Cards */}

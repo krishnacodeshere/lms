@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchCreatedExams, deleteExam } from "../redux/examSlice";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import Loader from "./Loader";
 
 const TrainerExams = () => {
   const dispatch = useDispatch();
@@ -33,7 +34,7 @@ const TrainerExams = () => {
         📘 Created Exams
       </h2>
 
-      {loading && <p className="text-center text-gray-500">Loading...</p>}
+      {loading && <Loader message="Loading exams..." />}
       {error && <p className="text-center text-red-500">{error}</p>}
       {!loading && exams.length === 0 && (
         <p className="text-center text-gray-500">No exams created yet.</p>

@@ -4,6 +4,7 @@ import { fetchExams } from "../redux/examSlice";
 import { useNavigate } from "react-router-dom";
 import { FiUsers, FiBook, FiClipboard, FiDollarSign, FiBarChart, FiHome } from "react-icons/fi";
 import { Link } from "react-router-dom";
+import Loader from "../components/Loader";
 
 const AdminExamList = () => {
     const dispatch = useDispatch();
@@ -100,7 +101,7 @@ const AdminExamList = () => {
                     />
                 </div>
 
-                {loading && <p className="text-center text-gray-600">Loading exams...</p>}
+                {loading && <Loader message="Loading exams..." />}
                 {error && <p className="text-center text-red-500">{error}</p>}
 
                 {!loading && !error && currentExams.length > 0 ? (

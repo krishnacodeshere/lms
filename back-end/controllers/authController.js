@@ -1,7 +1,7 @@
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
 const generateToken = require("../utils/generateToken");
-const cloudinary = require("../config/cloudinary");
+// const cloudinary = require("../config/cloudinary"); // Cloudinary temporarily disabled
 
 
 // ✅ Register User
@@ -24,17 +24,17 @@ const registerUser = async (req, res) => {
         // Hash Password
         const hashedPassword = await bcrypt.hash(password, 10);
 
-        // Upload Profile Picture to Cloudinary
+        // Upload Profile Picture to Cloudinary (temporarily disabled)
         let profilePicture = req.body.profilePicture || ""; // Get from body
 
-        if (req.file) {
-        
-            const uploadedImage = await cloudinary.uploader.upload(req.file.path, {
-                folder: "user_profiles",
-                transformation: [{ width: 500, height: 500, crop: "limit" }],
-            });
-            profilePicture = uploadedImage.secure_url;
-        }
+        // if (req.file) {
+        //
+        //     const uploadedImage = await cloudinary.uploader.upload(req.file.path, {
+        //         folder: "user_profiles",
+        //         transformation: [{ width: 500, height: 500, crop: "limit" }],
+        //     });
+        //     profilePicture = uploadedImage.secure_url;
+        // }
 
 
         const userData = {
@@ -107,8 +107,17 @@ const registerUser = async (req, res) => {
 // ✅ Login User
 const loginUser = async (req, res) => {
     try {
-        const { email, password } = req.body;
-        const user = await User.findOne({ email });
+        const email = (req.body.email || "").trim();
+        const password = req.body.password || "";
+
+        if (!email || !password) {
+            return res.status(400).json({ message: "Email and password are required" });
+        }
+
+        const escapedEmail = email.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const user = await User.findOne({
+            email: { $regex: new RegExp(`^${escapedEmail}$`, "i") },
+        });
 
         if (!user) return res.status(400).json({ message: "User not found" });
           // ✅ Check if the user is banned

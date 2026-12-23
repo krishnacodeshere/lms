@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchExams, enrollExam } from "../redux/examSlice";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import Loader from "../components/Loader";
 import { motion } from "framer-motion";
 
 const ExamList = () => {
@@ -60,16 +61,7 @@ const ExamList = () => {
   };
 
   if (status === "loading") {
-    return (
-      <div className="flex items-center justify-center h-screen bg-gray-50">
-        <motion.div
-          className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"
-          initial={{ scale: 0 }}
-          animate={{ scale: 1, rotate: 360 }}
-          transition={{ duration: 0.8, ease: "easeInOut", repeat: Infinity }}
-        />
-      </div>
-    );
+    return <Loader fullPage message="Loading exams..." />;
   }
 
   if (error) {

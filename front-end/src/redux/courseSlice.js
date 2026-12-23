@@ -55,9 +55,10 @@ export const fetchCourseById = createAsyncThunk(
     async (courseId, { rejectWithValue, getState }) => {
         try {
             const token = getState().auth.token;
-            const response = await axios.get(`${API_URL}/${courseId}`, {
-                headers: { Authorization: `Bearer ${token}` },
-            });
+            const config = token
+                ? { headers: { Authorization: `Bearer ${token}` } }
+                : {};
+            const response = await axios.get(`${API_URL}/${courseId}`, config);
             return response.data;
         } catch (error) {
             return rejectWithValue(error.response?.data?.message || "Failed to fetch course");
@@ -235,23 +236,57 @@ const courseSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
-            .addCase(fetchAllCourses.pending, (state) => { state.loading = true; })
+            .addCase(fetchAllCourses.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
             .addCase(fetchAllCourses.fulfilled, (state, action) => {
                 state.loading = false;
+                state.error = null;
                 state.courses = action.payload;
             })
             .addCase(fetchAllCourses.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.payload;
             })
+            .addCase(getPendingCourses.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
             .addCase(getPendingCourses.fulfilled, (state, action) => {
+                state.loading = false;
                 state.pendingCourses = action.payload;
             })
+            .addCase(getPendingCourses.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.payload;
+            })
+            .addCase(fetchTrainerCourses.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
             .addCase(fetchTrainerCourses.fulfilled, (state, action) => {
+                state.loading = false;
                 state.trainerCourses = action.payload;
             })
+            .addCase(fetchTrainerCourses.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.payload;
+            })
+            .addCase(fetchCourseById.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+                state.selectedCourse = null;
+            })
             .addCase(fetchCourseById.fulfilled, (state, action) => {
+                state.loading = false;
+                state.error = null;
                 state.selectedCourse = action.payload.course;
+            })
+            .addCase(fetchCourseById.rejected, (state, action) => {
+                state.loading = false;
+                state.selectedCourse = null;
+                state.error = action.payload || "Failed to load course details";
             })
             .addCase(createCourse.fulfilled, (state, action) => {
                 state.trainerCourses.push(action.payload);
@@ -261,8 +296,18 @@ const courseSlice = createSlice({
                     course._id === action.payload._id ? action.payload : course
                 );
             })
+            .addCase(enrollCourse.pending, (state) => {
+                state.enrollmentError = null;
+                state.enrollmentSuccess = null;
+            })
             .addCase(enrollCourse.fulfilled, (state, action) => {
-                state.enrolledCourses.push(action.payload.enrolledCourses);
+                state.enrollmentSuccess = "Enrolled successfully";
+                if (action.payload?.enrolledCourses) {
+                    state.enrolledCourses.push(action.payload.enrolledCourses);
+                }
+            })
+            .addCase(enrollCourse.rejected, (state, action) => {
+                state.enrollmentError = action.payload;
             })
             .addCase(getEnrolledCourses.fulfilled, (state, action) => {
                 state.enrolledCourses = action.payload;
@@ -270,7 +315,10 @@ const courseSlice = createSlice({
             .addCase(deleteCourse.fulfilled, (state, action) => {
                 state.trainerCourses = state.trainerCourses.filter(course => course._id !== action.payload);
             })
-            .addCase(updateCourse.pending, (state) => { state.loading = true; })
+            .addCase(updateCourse.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
             .addCase(updateCourse.rejected, (state, action) => {
                 state.loading = false;
                 state.error = action.payload;

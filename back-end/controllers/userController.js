@@ -1,6 +1,6 @@
 const User = require("../models/User");
 const mongoose = require("mongoose");
-const cloudinary = require("../config/cloudinary"); // Import Cloudinary
+// const cloudinary = require("../config/cloudinary"); // Cloudinary temporarily disabled
 
 // ✅ Get all users (Admin only)
 const getUsers = async (req, res) => {
@@ -151,18 +151,18 @@ const updateUser = async (req, res) => {
 
         let updates = { ...req.body };
 
-        // ✅ Handle profile picture upload (if provided)
-        if (req.file) {
-            const uploadedFile = req.file;
-            updates.profilePicture = uploadedFile.path; // Save Cloudinary URL
-
-            // 🔴 Remove old profile picture from Cloudinary
-            const user = await User.findById(id);
-            if (user?.profilePicture) {
-                const oldImagePublicId = user.profilePicture.split("/").pop().split(".")[0]; // Extract public ID
-                await cloudinary.uploader.destroy(oldImagePublicId); // Delete from Cloudinary
-            }
-        }
+        // ✅ Handle profile picture upload (Cloudinary temporarily disabled)
+        // if (req.file) {
+        //     const uploadedFile = req.file;
+        //     updates.profilePicture = uploadedFile.path; // Save Cloudinary URL
+        //
+        //     // 🔴 Remove old profile picture from Cloudinary
+        //     const user = await User.findById(id);
+        //     if (user?.profilePicture) {
+        //         const oldImagePublicId = user.profilePicture.split("/").pop().split(".")[0]; // Extract public ID
+        //         await cloudinary.uploader.destroy(oldImagePublicId); // Delete from Cloudinary
+        //     }
+        // }
 
         // ✅ Update user in database
         const updatedUser = await User.findByIdAndUpdate(id, updates, { new: true }).select("-password");
@@ -196,18 +196,18 @@ const partialUpdateUser = async (req, res) => {
 
         let updates = { ...req.body };
 
-        // ✅ Handle profile picture upload
-        if (req.file) {
-            const uploadedFile = req.file;
-            updates.profilePicture = uploadedFile.path; // Save Cloudinary URL
-
-            // 🔴 Remove old profile picture from Cloudinary
-            const user = await User.findById(id);
-            if (user?.profilePicture) {
-                const oldImagePublicId = user.profilePicture.split("/").pop().split(".")[0]; // Extract public ID
-                await cloudinary.uploader.destroy(oldImagePublicId); // Delete from Cloudinary
-            }
-        }
+        // ✅ Handle profile picture upload (Cloudinary temporarily disabled)
+        // if (req.file) {
+        //     const uploadedFile = req.file;
+        //     updates.profilePicture = uploadedFile.path; // Save Cloudinary URL
+        //
+        //     // 🔴 Remove old profile picture from Cloudinary
+        //     const user = await User.findById(id);
+        //     if (user?.profilePicture) {
+        //         const oldImagePublicId = user.profilePicture.split("/").pop().split(".")[0]; // Extract public ID
+        //         await cloudinary.uploader.destroy(oldImagePublicId); // Delete from Cloudinary
+        //     }
+        // }
 
         // ✅ Update user with partial changes
         const updatedUser = await User.findByIdAndUpdate(id, { $set: updates }, { new: true }).select("-password");

@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchUserById } from "../redux/userSlice"; // Ensure this exists
 import { banUser, unbanUser } from "../redux/adminSlice"; // Import ban/unban actions
 import { useParams, useNavigate } from "react-router-dom";
+import Loader from "./Loader";
 
 const UserDetails = () => {
   const { id } = useParams();
@@ -43,7 +44,7 @@ const UserDetails = () => {
         <span className="mr-2">←</span> Back
       </button>
 
-      {loading && <p className="text-center text-gray-600">Loading user details...</p>}
+      {loading && <Loader message="Loading user details..." />}
       {error && <p className="text-center text-red-500">{error}</p>}
 
       {user && (

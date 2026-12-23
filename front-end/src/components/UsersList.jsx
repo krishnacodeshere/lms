@@ -4,6 +4,7 @@ import { fetchAllUsers } from "../redux/userSlice";
 import { useNavigate } from "react-router-dom";
 import { FiUsers, FiBook, FiClipboard, FiDollarSign, FiBarChart, FiHome } from "react-icons/fi";
 import { Link } from "react-router-dom";
+import Loader from "./Loader";
 
 const AdminDashboard = () => {
     const dispatch = useDispatch();
@@ -95,7 +96,7 @@ const AdminDashboard = () => {
                     />
                 </div>
 
-                {loading && <p className="text-center text-gray-600">Loading users...</p>}
+                {loading && <Loader message="Loading users..." />}
                 {error && <p className="text-center text-red-500">{error}</p>}
 
                 {!loading && !error && currentUsers.length > 0 ? (
